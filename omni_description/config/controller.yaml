@@ -1,0 +1,44 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100 # Higher rate is better for arm trajectory control
+    use_sim_time: true
+
+    # Base Controller
+    mecanum_drive_controller:
+      type: mecanum_drive_controller/MecanumDriveController
+
+    # body_base_controller:
+    #   type: joint_trajectory_controller/JointTrajectoryController
+    velocity_controller:
+      type: velocity_controllers/JointGroupVelocityController
+
+    # Joint State Broadcaster (Only one instance needed for the whole robot)
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+mecanum_drive_controller:
+  ros__parameters:
+    use_sim_time: true
+    front_left_wheel_command_joint_name: "wheel_joint_1"
+    front_right_wheel_command_joint_name: "wheel_joint_2"
+    rear_left_wheel_command_joint_name: "wheel_joint_4"
+    rear_right_wheel_command_joint_name: "wheel_joint_3"
+    kinematics:
+      wheels_radius: 0.1
+      sum_of_robot_center_projection_on_X_Y_axis: 0.69
+    odom_frame_id: odom
+    base_frame_id: base_footprint
+    publish_rate: 50.0
+    open_loop: false
+    enable_odom_tf: true
+    use_stamped_vel: false
+
+
+velocity_controller:
+  ros__parameters:
+    joints:
+      - wheel_joint_1
+      - wheel_joint_2
+      - wheel_joint_3
+      - wheel_joint_4
+    stop_integrator_on_inactivity: false

@@ -1,0 +1,251 @@
+<?xml version="1.0" ?>
+<robot name="omni" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find omni_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find omni_description)/urdf/omni.ros2control" />
+<xacro:include filename="$(find omni_description)/urdf/omni.gazebo" />
+
+<link name="base_link">
+  <inertial>
+    <origin xyz="-0.0050081853179064105 1.7355598887278215e-07 -0.03007088314138493" rpy="0 0 0"/>
+    <mass value="22.618271553623487"/>
+    <inertia ixx="1.145692" iyy="1.144565" izz="2.266869" ixy="-4.1e-05" iyz="0.0" ixz="-4.9e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find omni_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver">
+  <color rgba="0.7 0.7 0.7 1.0"/>
+</material>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find omni_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="wheel_1">
+  <inertial>
+    <origin xyz="0.02040256445932015 2.2504992513380253e-07 1.142780408497357e-08" rpy="0 0 0"/>
+    <mass value="1.4837788891491124"/>
+    <inertia ixx="0.001837" iyy="0.001083" izz="0.001083" ixy="-0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.370203 -3.4e-05 0.0601" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find omni_description)/meshes/wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="black">
+  <color rgba="0.1 0.1 0.1 1.0"/>
+</material>
+  </visual>
+  <collision>
+    <origin xyz="0.370203 -3.4e-05 0.0601" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find omni_description)/meshes/wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="wheel_2">
+  <inertial>
+    <origin xyz="4.688960928041219e-08 -0.02040268690974556 1.0905230933555554e-08" rpy="0 0 0"/>
+    <mass value="1.483775690422432"/>
+    <inertia ixx="0.001083" iyy="0.001837" izz="0.001083" ixy="0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.004878 -0.365276 0.0601" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find omni_description)/meshes/wheel_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="black">
+  <color rgba="0.1 0.1 0.1 1.0"/>
+</material>
+  </visual>
+  <collision>
+    <origin xyz="0.004878 -0.365276 0.0601" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find omni_description)/meshes/wheel_2.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="wheel_3">
+  <inertial>
+    <origin xyz="-0.020403109842349665 1.8749634419820124e-07 1.09052036775803e-08" rpy="0 0 0"/>
+    <mass value="1.4837756904224122"/>
+    <inertia ixx="0.001837" iyy="0.001083" izz="0.001083" ixy="-0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.359449 3.4e-05 0.0601" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find omni_description)/meshes/wheel_3.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="black">
+  <color rgba="0.1 0.1 0.1 1.0"/>
+</material>
+  </visual>
+  <collision>
+    <origin xyz="-0.359449 3.4e-05 0.0601" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find omni_description)/meshes/wheel_3.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="wheel_4">
+  <inertial>
+    <origin xyz="3.9466131468608723e-07 0.02040298739211316 1.1428074632446883e-08" rpy="0 0 0"/>
+    <mass value="1.4837788891491228"/>
+    <inertia ixx="0.001083" iyy="0.001837" izz="0.001083" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.004977 0.365276 0.0601" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find omni_description)/meshes/wheel_4.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="black">
+  <color rgba="0.1 0.1 0.1 1.0"/>
+</material>
+  </visual>
+  <collision>
+    <origin xyz="0.004977 0.365276 0.0601" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find omni_description)/meshes/wheel_4.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="ydlidar">
+  <inertial>
+    <origin xyz="-0.008293693843660343 9.457246606952466e-15 0.020201142222790933" rpy="0 0 0"/>
+    <mass value="1.1515616542314233"/>
+    <inertia ixx="0.000489" iyy="0.000861" izz="0.000987" ixy="-0.0" iyz="0.0" ixz="-0.000148"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.00012 -0.0 0.0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find omni_description)/meshes/ydlidar.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="blue">
+  <color rgba="0.1 0.1 0.8 1.0"/>
+</material>
+  </visual>
+  <collision>
+    <origin xyz="0.00012 -0.0 0.0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find omni_description)/meshes/ydlidar.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="base_footprint"/>
+
+
+<joint name="wheel_joint_1" type="continuous">
+  <origin xyz="-0.370203 3.4e-05 -0.0601" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="wheel_1"/>
+  <axis xyz="-1.0 0.0 0.0"/>
+  <limit effort="50" velocity="20"/>
+  <dynamics damping="0.1" friction="0.1"/>
+</joint>
+
+<joint name="wheel_joint_2" type="continuous">
+  <origin xyz="-0.004878 0.365276 -0.0601" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="wheel_2"/>
+  <axis xyz="0.0 -1.0 0.0"/>
+  <limit effort="50" velocity="20"/>
+  <dynamics damping="0.1" friction="0.1"/>
+</joint>
+
+<joint name="wheel_joint_3" type="continuous">
+  <origin xyz="0.359449 -3.4e-05 -0.0601" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="wheel_3"/>
+  <axis xyz="-1.0 0.0 0.0"/>
+  <limit effort="50" velocity="20"/>
+  <dynamics damping="0.1" friction="0.1"/>
+</joint>
+
+<joint name="wheel_joint_4" type="continuous">
+  <origin xyz="-0.004977 -0.365276 -0.0601" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="wheel_4"/>
+  <axis xyz="-0.0 -1.0 0.0"/>
+  <limit effort="50" velocity="20"/>
+  <dynamics damping="0.1" friction="0.1"/>
+</joint>
+
+<joint name="ydlidar_joint" type="fixed">
+  <origin xyz="-0.00012 0.0 0.0" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="ydlidar"/>
+</joint>
+
+<joint name="base_footprint_joint" type="fixed">
+
+  <origin xyz="0 0 0" rpy="0 0 -2.355"/>
+  <parent link="base_footprint"/>
+  <child link="base_link"/>
+</joint>
+
+
+<joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="-0.1875405 0.182655 0.15" rpy="0 0 2.355"/>
+</joint>
+
+<link name="camera_link">
+    <visual>
+        <geometry>
+            <box size="0.015 0.130 0.022"/>
+        </geometry>
+    </visual>
+    <collision>
+        <geometry>
+            <box size="0.015 0.130 0.022"/>
+        </geometry>
+    </collision>
+    <inertial>
+        <mass value="0.1" />
+        <inertia ixx="0.0001" ixy="0.0" ixz="0.0" iyy="0.0001" iyz="0.0" izz="0.0001" />
+    </inertial>
+</link>
+<link name="camera_link_optical">
+</link>
+<joint name="camera_optical_joint" type="fixed">
+  <parent link="camera_link"/>
+  <child link="camera_link_optical"/>
+  <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+</joint>
+
+
+<link name="imu_link">
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <box size="0.1 0.1 0.1"/>
+    </geometry>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <box size="0.1 0.1 0.1"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="imu_joint" type="fixed">
+  <parent link="base_link"/>
+  <child link="imu_link"/>
+  <origin xyz="0.0 0.0 0.01" rpy="0 0 0"/>
+</joint>
+
+</robot>
